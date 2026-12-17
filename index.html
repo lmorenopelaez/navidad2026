@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navidad.exe | Actualización 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#234365,#080f1c 75%);color:#edf5ff;font:16px system-ui,sans-serif;padding:18px}main{width:min(100%,460px);background:#101d30;border:1px solid #45617c;border-radius:20px;overflow:hidden;box-shadow:0 20px 70px #0008;z-index:1}header{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;background:#1c3049;color:#b8d7ff;font-family:monospace}section{text-align:center;padding:24px}h1{font-size:clamp(23px,6vw,32px);margin:12px 0}p{line-height:1.5;color:#c0d0e4;min-height:48px}.symbol{font-size:85px;line-height:1.2}.track{height:12px;background:#35445a;border-radius:12px;overflow:hidden;margin-top:24px}.bar{height:100%;width:0;background:linear-gradient(90deg,#22b979,#a4ef8b);transition:width .15s linear}button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:14px 18px;background:#8dd9ff;color:#10243a;width:100%;margin-top:12px}button:disabled{opacity:.5;cursor:wait}button.secondary{background:transparent;color:#c0d0e4;border:1px solid #45617c}header button{width:auto;margin:0;padding:7px;background:transparent;color:inherit}footer{text-align:center;font-size:12px;color:#a6bad2;padding:0 12px 18px}#percent{font-family:monospace;color:#a8eab9;margin:8px}.snow,.confetti{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite;z-index:0}.confetti{z-index:2;animation-iteration-count:1}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(540deg)}}.checks{text-align:left;background:#172b3b;border-radius:12px;padding:14px;line-height:1.9;color:#a8eab9}.blue{background:#0753ad}.gold{color:#ffdc81}@media(prefers-reduced-motion:reduce){.snow,.confetti{display:none}.bar{transition:none}}
+</style>
+</head>
+<body>
+<main id="window">
+<header><span>▣ Navidad.exe · v25.12</span><button id="sound" aria-label="Activar sonido" aria-pressed="false">🔇</button></header>
+<section aria-live="polite">
+<div class="symbol" id="symbol">🎄</div>
+<h1 id="title">Actualización disponible</h1>
+<p id="message">Navidad 2026 está lista para instalarse. ¿Deseas actualizar tu espíritu navideño?</p>
+<div id="progress"><div class="track" role="progressbar" aria-label="Instalación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar" id="bar"></div></div><div id="percent">0 %</div></div>
+<div id="final" hidden><div class="checks">✓ Salud instalada<br>✓ Felicidad activada<br>✓ Abrazos ilimitados<br>✓ Preocupaciones desinstaladas<br>✓ Calorías temporalmente deshabilitadas</div><h2 class="gold">¡Felices fiestas y próspero 2027!</h2><p>Con mis mejores deseos,<br><strong>Luis</strong></p><button id="share">Compartir por WhatsApp</button></div>
+<button id="next">Instalar Navidad</button>
+</section>
+<footer>Servicio de actualizaciones del Polo Norte · Simulación humorística</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const stages=[
+ {pct:20,icon:'🍫',title:'Comprobando requisitos',msg:'Reservas de turrón detectadas. Nivel de polvorones aceptable.',button:'Continuar'},
+ {pct:40,icon:'⚠️',title:'Error 404',msg:'Espíritu navideño no encontrado. Se requiere una reparación urgente.',button:'Reparar error'},
+ {pct:65,icon:'😱',title:'Error POLVORON_OVERFLOW',msg:'Exceso de polvorones detectado. No hay espacio para más cenas familiares.',button:'Ignorar advertencia',blue:true},
+ {pct:90,icon:'🦌',title:'Instalando componentes',msg:'Renos conectados. Villancicos configurados. Preparando el reinicio navideño.',button:'Finalizar instalación'},
+ {pct:100,icon:'🎅',title:'¡Instalación completada!',msg:'Tu espíritu navideño se ha actualizado correctamente.',button:'Reiniciar instalación'}
+];
+let step=0,percent=0,timer=null,audio=null,muted=true;
+function beep(error=false){if(muted||!audio)return;try{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=error?220:660;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.22);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.23)}catch(e){}}
+$('sound').onclick=async()=>{try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();await audio.resume();muted=!muted;$('sound').textContent=muted?'🔇':'🔊';$('sound').setAttribute('aria-pressed',String(!muted));$('sound').setAttribute('aria-label',muted?'Activar sonido':'Desactivar sonido');beep()}catch(e){$('sound').textContent='🔇'}};
+function progress(n){percent=n;$('bar').style.width=n+'%';$('percent').textContent=n+' %';document.querySelector('.track').setAttribute('aria-valuenow',n)}
+function confetti(){for(let i=0;i<65;i++){const e=document.createElement('span');e.className='confetti';e.style.cssText=`left:${Math.random()*100}vw;width:7px;height:12px;background:${['#ffdb68','#ff6464','#68e7a2','#fff'][i%4]};--drift:${Math.random()*180-90}px;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*.7}s`;document.body.append(e);setTimeout(()=>e.remove(),6000)}}
+function reset(){clearInterval(timer);step=0;progress(0);$('window').classList.remove('blue');$('symbol').textContent='🎄';$('title').textContent='Actualización disponible';$('message').textContent='Navidad 2026 está lista para instalarse. ¿Deseas actualizar tu espíritu navideño?';$('final').hidden=true;$('progress').hidden=false;$('next').textContent='Instalar Navidad';$('next').disabled=false}
+$('next').onclick=()=>{if(step===stages.length){reset();return}const s=stages[step++];$('next').disabled=true;$('next').textContent='Procesando…';$('window').classList.remove('blue');$('message').textContent='Procesando actualización navideña…';beep();timer=setInterval(()=>{progress(Math.min(percent+1,s.pct));if(percent>=s.pct){clearInterval(timer);$('symbol').textContent=s.icon;$('title').textContent=s.title;$('message').textContent=s.msg;$('window').classList.toggle('blue',!!s.blue);$('next').textContent=s.button;$('next').disabled=false;beep(!!s.blue||s.pct===40);if(s.pct===100){$('final').hidden=false;confetti()}}},65)};
+$('share').onclick=()=>{if(location.protocol==='file:'){alert('Publica primero la postal en GitHub Pages para poder compartir su enlace.');return}window.open('https://wa.me/?text='+encodeURIComponent('🎄 ¡Tengo una actualización navideña para ti! '+location.href),'_blank','noopener,noreferrer')};
+for(let i=0;i<32;i++){const e=document.createElement('span');e.className='snow';e.textContent='❄';e.style.cssText=`left:${Math.random()*100}vw;color:#fff;opacity:${.2+Math.random()*.6};font-size:${8+Math.random()*17}px;--drift:${Math.random()*100-50}px;animation-duration:${7+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;document.body.append(e)}
+</script>
+</body>
+</html>
